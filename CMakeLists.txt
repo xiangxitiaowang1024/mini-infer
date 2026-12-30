@@ -7,8 +7,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 if(NOT DEFINED ONNX_RUNTIME_ROOT)
     set(ONNX_RUNTIME_ROOT "$ENV{ONNX_RUNTIME_ROOT}")
 endif()
+if(NOT ONNX_RUNTIME_ROOT)
+    set(ONNX_RUNTIME_ROOT "$HOME/opt/onnxruntime")
+endif()
 
 add_executable(mini_infer src/main.cpp)
+target_compile_options(mini_infer PRIVATE -Wall -Wextra)
 
 target_include_directories(mini_infer PRIVATE
     "${ONNX_RUNTIME_ROOT}/include"
